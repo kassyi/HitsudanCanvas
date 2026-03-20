@@ -22,9 +22,9 @@ public partial class MainWindow : Window
         InitializeComponent();
         this.Loaded += MainWindow_Loaded;
         _gestureRecognizer = new();
-        
+
         // UIElementのイベントをRecognizerに転送
-        this.PreviewStylusDown += (s, e) => 
+        this.PreviewStylusDown += (s, e) =>
         {
             _gestureRecognizer.HandleStylusDown(e);
             if (_gestureRecognizer.CurrentTouchCount >= 2)
@@ -33,7 +33,7 @@ public partial class MainWindow : Window
                 hitsudanInkCanvas.EditingMode = InkCanvasEditingMode.None;
             }
         };
-        this.PreviewStylusUp += (s, e) => 
+        this.PreviewStylusUp += (s, e) =>
         {
             _gestureRecognizer.HandleStylusUp(e);
             if (_gestureRecognizer.CurrentTouchCount < 2)
@@ -91,8 +91,6 @@ public partial class MainWindow : Window
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
-        CheckAndShowFirstLaunchGuide();
-        
         SetActiveColorButton(BtnColorBlack);
         SetActiveThicknessButton(BtnThicknessMedium);
     }
@@ -126,23 +124,6 @@ public partial class MainWindow : Window
             _activeThicknessButton.BorderBrush = Brushes.DarkGray;
         }
     }
-
-    private void CheckAndShowFirstLaunchGuide()
-    {
-        string markerFile = System.IO.Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, ".first_launch_done");
-        if (!System.IO.File.Exists(markerFile))
-        {
-            var guideWindow = new FirstLaunchGuideWindow { Owner = this };
-            guideWindow.ShowDialog();
-
-            try
-            {
-                System.IO.File.WriteAllText(markerFile, "done");
-            }
-            catch { }
-        }
-    }
-
     private void GestureRecognizer_TwoFingerDoubleTap(Point centerPoint)
     {
         TriggerClearRipple(centerPoint);
@@ -201,7 +182,7 @@ public partial class MainWindow : Window
 
         RippleEffect.Opacity = 1.0;
         RippleEffect.Visibility = Visibility.Visible;
-        
+
         // 画面全体を覆うのに必要な最大スケールを計算 (Ellipseの基本サイズが100x100前提)
         double maxDist = Math.Sqrt(Math.Pow(RootGrid.ActualWidth, 2) + Math.Pow(RootGrid.ActualHeight, 2));
         double targetScale = (maxDist / 50.0) * 1.2;
@@ -219,7 +200,7 @@ public partial class MainWindow : Window
 
         // フェードアウトアニメーション (広がりつつ同時に消えていく)
         DoubleAnimation opacityAnim = new(0.5, 0, TimeSpan.FromMilliseconds(400));
-        opacityAnim.Completed += (s, ev) => 
+        opacityAnim.Completed += (s, ev) =>
         {
             RippleEffect.Visibility = Visibility.Collapsed;
         };
