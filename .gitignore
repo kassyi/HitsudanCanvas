@@ -33,7 +33,12 @@ Generated\ Files/
 # Visual Studio 2015/2017/2019/2022 cache/options directory
 .vs/
 # Uncomment if you use Visual Studio Code
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
 
 # MSTest test Results
 [Tt]est[Rr]esult*/
