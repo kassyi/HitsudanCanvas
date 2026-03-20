@@ -1,0 +1,40 @@
+<Window x:Class="HitsudanCanvas.FirstLaunchGuideWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="初回設定のお願い" Height="350" Width="480" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Topmost="True">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="初回起動時のお願い" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" Foreground="#005A9E" />
+            <TextBlock TextWrapping="Wrap" Margin="0,0,0,10" FontSize="14">
+                本アプリでの複数指ジェスチャ（2本指での取り消しなど）を正常に動作させるため、Windowsのタッチ設定を変更してください。
+            </TextBlock>
+            <Border Background="#F3F3F3" Padding="15" CornerRadius="5">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,10" FontWeight="Bold" FontSize="14">設定手順：</TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="10,0,0,5" FontSize="14">
+                        1. 下記のボタンから設定を開きます。（または Win + N キー）
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="10,0,0,5" FontSize="14">
+                        2. 「Bluetooth とデバイス」 ＞ 「タッチ」 （または「タッチパッド」）を開きます。
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="10,0,0,5" FontSize="14">
+                        3. 「3 本指ジェスチャ」 の項目を展開します。
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="10,0,0,5" FontSize="14">
+                        4. スワイプやタップの設定をすべて 「何もしない（オフ）」 に変更してください。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="設定を開く" Width="120" Height="32" Margin="0,0,10,0" Click="OpenSettings_Click" Background="#005A9E" Foreground="White" BorderThickness="0" FontWeight="Bold" Cursor="Hand" />
+            <Button Content="閉じる" Width="80" Height="32" Click="Close_Click" Background="#E1E1E1" BorderThickness="0" Cursor="Hand" />
+        </StackPanel>
+    </Grid>
+</Window>
